@@ -28,5 +28,8 @@ statistics = "pi_digit_lab.methods.statistics"
 [project.entry-points."pi_digit_lab.visualizers"]
 builtin = "pi_digit_lab.visualization.builtin"
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
 [tool.setuptools.packages.find]
 include = ["pi_digit_lab*"]
