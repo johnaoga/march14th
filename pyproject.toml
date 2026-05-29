@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pi-digit-lab"
+version = "0.1.0"
+description = "Extensible Streamlit lab for exploring theories and methods on pi digits."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "streamlit>=1.30",
+]
+
+[project.scripts]
+pi-digit-lab = "pi_digit_lab.app:main"
+
+[project.entry-points."pi_digit_lab.data_loaders"]
+text = "pi_digit_lab.data_sources.text:TextPiLoader"
+
+[project.entry-points."pi_digit_lab.preprocessors"]
+basic = "pi_digit_lab.preprocessing.basic"
+
+[project.entry-points."pi_digit_lab.methods"]
+statistics = "pi_digit_lab.methods.statistics"
+
+[project.entry-points."pi_digit_lab.visualizers"]
+builtin = "pi_digit_lab.visualization.builtin"
+
+[tool.setuptools.packages.find]
+include = ["pi_digit_lab*"]
